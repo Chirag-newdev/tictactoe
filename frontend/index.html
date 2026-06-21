@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lobby -->
+  <div id="lobby">
+    <h1>♟ Chess Arena</h1>
+    <p class="subtitle">Real-time PvP Chess</p>
+    <div class="lobby-form">
+      <input id="player-name" type="text" placeholder="Your name" maxlength="20" autocomplete="off">
+      <button id="create-btn" class="btn btn-primary">Create Game</button>
+      <div class="separator"><span>or join</span></div>
+      <div class="join-row">
+        <input id="room-code-input" type="text" placeholder="Room code" maxlength="8" autocomplete="off">
+        <button id="join-btn" class="btn btn-secondary">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game UI -->
+  <div id="game-ui" class="hidden">
+    <div id="top-bar">
+      <div id="opponent-info" class="player-bar">
+        <span id="opponent-name">Opponent</span>
+      </div>
+    </div>
+
+    <div id="board-wrap">
+      <div id="board"></div>
+    </div>
+
+    <div id="bottom-bar">
+      <div id="my-info" class="player-bar">
+        <span id="my-name">You</span>
+        <span id="my-color-label"></span>
+      </div>
+      <div id="status-bar">
+        <span id="status">Waiting for opponent...</span>
+      </div>
+    </div>
+
+    <div id="room-code-section" class="hidden">
+      <p>Share this room code with your opponent:</p>
+      <div id="room-code-display"></div>
+    </div>
+
+    <button id="new-game-btn" class="btn btn-secondary">New Game</button>
+  </div>
+
+  <!-- Promotion dialog -->
+  <div id="promotion-dialog" class="hidden">
+    <div class="promo-title">Promote pawn to:</div>
+    <div class="promo-pieces">
+      <span class="promo-piece" data-type="queen"></span>
+      <span class="promo-piece" data-type="rook"></span>
+      <span class="promo-piece" data-type="bishop"></span>
+      <span class="promo-piece" data-type="knight"></span>
+    </div>
+  </div>
+
+  <!-- Game over overlay -->
+  <div id="game-over-overlay" class="hidden">
+    <div id="game-over-box">
+      <div id="game-over-message"></div>
+      <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
